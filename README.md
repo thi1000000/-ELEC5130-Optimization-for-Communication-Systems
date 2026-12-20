@@ -1,5 +1,9 @@
 # Tether-based ROV localization as a convex program (QP → SOCP)
 
+[![Demo: dead reckoning, Drupt et al. and the proposed estimator on a lawnmower survey](media/demo.gif)](media/demo.mp4)
+
+*Lawnmower survey in a 0.2 m/s current (click for the full video, 46 s). Left: the true cable, the estimated cable and the IMU + pressure nodes. Right: the ROV track seen from above and the horizontal error over time. Dead reckoning (blue) drifts by tens of metres and Drupt et al. with a 1 kg ballast (purple) has an error of about 1 m, while the proposed estimator (green, stage 2 with a node every 1 m) stays within about 0.3 m.*
+
 A small underwater vehicle (ROV) is localized from low-cost IMU + pressure nodes placed along its 15 m tether.
 Each cable segment is predicted from the tangents measured at its two ends (bisector–chord model, exact for a circular arc), so all residuals are affine in the node positions and the estimate is a convex weighted least-squares problem (QP).
 The inextensible cable adds the cones ‖p_j − p_{j−1}‖₂ ≤ L_j, which gives a second-order cone program (SOCP), solved with CVXPY/Clarabel and with an ADMM solver written for this project.
@@ -21,6 +25,7 @@ Two versions of the estimator are evaluated, each with a node every 1 m (16 IMUs
 | `drupt/` | Drupt et al. baseline: sliding ballast, closed-form estimator, thruster energy |
 | `experiments/` | main study, report tables, causal mode, constraint analysis, solver validation |
 | `figures/` | figures of the report |
+| `media/` | demo video and its preview |
 | `scripts/` | config export, full and quick reproduction, comparison with the reference |
 | `tests/` | unit tests |
 | `results/reference/` | reference tables and figures |

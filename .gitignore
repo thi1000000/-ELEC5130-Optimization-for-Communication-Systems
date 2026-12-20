@@ -13,3 +13,5 @@ results/*
 *.gif
 *.log
 MUJOCO_LOG.TXT
+!media/demo.mp4
+!media/demo.gif
