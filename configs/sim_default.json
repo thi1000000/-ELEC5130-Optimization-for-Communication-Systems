@@ -1,0 +1,307 @@
+{
+  "physics": {
+    "timestep_s": 0.001,
+    "rho_water": 1000.0,
+    "gravity": 9.81
+  },
+  "duration": 300.0,
+  "log_rate": 50.0,
+  "settle_time": 5.0,
+  "seed": 0,
+  "prop_visual_scale": 0.05,
+  "solver": "PGS",
+  "tether": {
+    "body_prefix": "TB_",
+    "length": 15.0,
+    "n_intervals": 15,
+    "subdivisions": 5,
+    "joint_armature": null,
+    "joint_damping": null,
+    "anchor_joint": "ball",
+    "joint_limit_deg": null,
+    "joint_limit_last_m": null,
+    "log_shape": true,
+    "node_attitude": "central",
+    "cd_normal": 1.2,
+    "cd_tangent": 0.01,
+    "buoyancy_mode": "neutral",
+    "net_buoyancy_per_m": 0.0
+  },
+  "rov": {
+    "body_prefix": "cps5/",
+    "base_body": "cps5/base_link",
+    "buoyancy_mode": "trim",
+    "net_buoyancy": 0.5,
+    "cob_offset": [
+      0.0,
+      0.0,
+      0.02
+    ],
+    "cd": [
+      1.0,
+      1.1,
+      1.2
+    ],
+    "area": [
+      0.02,
+      0.035,
+      0.06
+    ],
+    "lin_damp": [
+      2.0,
+      3.0,
+      4.0
+    ],
+    "ang_damp_lin": 0.05,
+    "ang_damp_quad": 0.02,
+    "forward_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "tether_joint": "connect",
+    "tether_port": [
+      -0.27,
+      0.0,
+      0.045
+    ],
+    "start_pos": [
+      11.5,
+      -4.0,
+      -0.5
+    ],
+    "start_yaw_deg": 0.0,
+    "added_mass_mode": "ellipsoid",
+    "hull_extent": [
+      0.457,
+      0.233,
+      0.099
+    ],
+    "added_mass_manual": [
+      0.24,
+      0.71,
+      3.7,
+      0.0021,
+      0.0143,
+      0.0017
+    ],
+    "horizontal_added_mass": "surge",
+    "froude_krylov": true
+  },
+  "thrusters": [
+    {
+      "name": "thr_fl",
+      "link": "cps5/A2212_front_left_link",
+      "joint": "cps5/A2212_front_left_joint",
+      "motor": {
+        "model": "A2212 1000KV",
+        "kv": 1000.0,
+        "r_internal": 0.09,
+        "i_noload": 0.5,
+        "i_max": 10.0,
+        "mass": 0.047
+      },
+      "prop": {
+        "diameter": 0.0486,
+        "k_t": 0.3,
+        "k_q": 0.045,
+        "reverse_ratio": 0.7
+      },
+      "supply_voltage": 12.0,
+      "forward_sign": 1,
+      "spin_dir": 1,
+      "reaction_torque": true,
+      "time_constant": 0.1
+    },
+    {
+      "name": "thr_fr",
+      "link": "cps5/A2212_front_right_link",
+      "joint": "cps5/A2212_front_right_joint",
+      "motor": {
+        "model": "A2212 1000KV",
+        "kv": 1000.0,
+        "r_internal": 0.09,
+        "i_noload": 0.5,
+        "i_max": 10.0,
+        "mass": 0.047
+      },
+      "prop": {
+        "diameter": 0.0486,
+        "k_t": 0.3,
+        "k_q": 0.045,
+        "reverse_ratio": 0.7
+      },
+      "supply_voltage": 12.0,
+      "forward_sign": 1,
+      "spin_dir": -1,
+      "reaction_torque": true,
+      "time_constant": 0.1
+    },
+    {
+      "name": "thr_tail",
+      "link": "cps5/A2212_tail_link",
+      "joint": "cps5/A2212_tail_joint",
+      "motor": {
+        "model": "A2212 1000KV",
+        "kv": 1000.0,
+        "r_internal": 0.09,
+        "i_noload": 0.5,
+        "i_max": 10.0,
+        "mass": 0.047
+      },
+      "prop": {
+        "diameter": 0.0486,
+        "k_t": 0.3,
+        "k_q": 0.045,
+        "reverse_ratio": 0.7
+      },
+      "supply_voltage": 12.0,
+      "forward_sign": 1,
+      "spin_dir": 1,
+      "reaction_torque": true,
+      "time_constant": 0.1
+    },
+    {
+      "name": "thr_sl",
+      "link": "cps5/Sunny_left_link",
+      "joint": "cps5/Sunny_left_joint",
+      "motor": {
+        "model": "SunnySky X2212 980KV",
+        "kv": 980.0,
+        "r_internal": 0.133,
+        "i_noload": 0.3,
+        "i_max": 10.0,
+        "mass": 0.056
+      },
+      "prop": {
+        "diameter": 0.056,
+        "k_t": 0.3,
+        "k_q": 0.045,
+        "reverse_ratio": 0.7
+      },
+      "supply_voltage": 12.0,
+      "forward_sign": -1,
+      "spin_dir": 1,
+      "reaction_torque": true,
+      "time_constant": 0.1
+    },
+    {
+      "name": "thr_sr",
+      "link": "cps5/Sunny_right_link",
+      "joint": "cps5/Sunny_right_joint",
+      "motor": {
+        "model": "SunnySky X2212 980KV",
+        "kv": 980.0,
+        "r_internal": 0.133,
+        "i_noload": 0.3,
+        "i_max": 10.0,
+        "mass": 0.056
+      },
+      "prop": {
+        "diameter": 0.056,
+        "k_t": 0.3,
+        "k_q": 0.045,
+        "reverse_ratio": 0.7
+      },
+      "supply_voltage": 12.0,
+      "forward_sign": -1,
+      "spin_dir": -1,
+      "reaction_torque": true,
+      "time_constant": 0.1
+    }
+  ],
+  "current": {
+    "enabled": true,
+    "speed": 0.1,
+    "heading_deg": 90.0,
+    "profile_exponent": 0.14285714285714285,
+    "water_depth": 15.0,
+    "slow_amp": 0.3,
+    "slow_period": 120.0,
+    "heading_wander_deg": 15.0,
+    "wave_height": 0.3,
+    "wave_period": 4.0,
+    "wave_heading_deg": 60.0,
+    "turb_sigma": 0.03,
+    "turb_tau": 5.0
+  },
+  "mission": {
+    "depth": -3.0,
+    "pattern": "lawnmower",
+    "fig8_laps": 2,
+    "fig8_spacing": 0.5,
+    "area": [
+      6.0,
+      11.0,
+      -4.0,
+      4.0
+    ],
+    "lane_spacing": 1.0,
+    "accept_radius": 0.3,
+    "cruise_speed": 0.2,
+    "los_lookahead": 1.5,
+    "los_ki": 0.4,
+    "los_int_max": 3.0,
+    "kp_surge": 8.0,
+    "ki_surge": 4.0,
+    "int_surge_max": 1.0,
+    "kp_yaw": 1.0,
+    "kd_yaw": 0.3,
+    "kp_depth": 20.0,
+    "kd_depth": 15.0,
+    "ki_depth": 2.0,
+    "fz_max": 8.0,
+    "kp_att": 3.0,
+    "kd_att": 0.6
+  },
+  "rates": {
+    "control_hz": 400.0,
+    "imu_hz": 400.0,
+    "depth_hz": 25.0,
+    "nav_hz": 10.0,
+    "esc_hz": 50.0
+  },
+  "ballast": {
+    "enabled": false,
+    "mass": 0.2,
+    "density": 11300.0,
+    "cd": 1.0,
+    "area": 0.0015,
+    "stop_nodes": [
+      1,
+      14
+    ],
+    "imu_nodes": [
+      1,
+      14
+    ],
+    "pulley_radius": 0.02175
+  },
+  "derived_thrust_limits": {
+    "thr_fl": {
+      "min_N": -8.710949560173699,
+      "max_N": 12.444213657390998,
+      "k_thrust": 4.239421471379516e-05
+    },
+    "thr_fr": {
+      "min_N": -8.710949560173699,
+      "max_N": 12.444213657390998,
+      "k_thrust": 4.239421471379516e-05
+    },
+    "thr_tail": {
+      "min_N": -8.710949560173699,
+      "max_N": 12.444213657390998,
+      "k_thrust": 4.239421471379516e-05
+    },
+    "thr_sl": {
+      "min_N": -11.252208075738954,
+      "max_N": 7.876545653017267,
+      "k_thrust": 7.473320814343774e-05
+    },
+    "thr_sr": {
+      "min_N": -11.252208075738954,
+      "max_N": 7.876545653017267,
+      "k_thrust": 7.473320814343774e-05
+    }
+  }
+}

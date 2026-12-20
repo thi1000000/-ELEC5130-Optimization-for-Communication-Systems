@@ -1,0 +1,167 @@
+{
+  "segment_model": "bisector_chord",
+  "inextensibility_soc": true,
+  "variants": {
+    "stage1_1m": {
+      "imu_spacing_m": 1,
+      "n_imus": 16,
+      "node_arclength_m": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "frame_dt_s": 0.2,
+      "batch_frames": 50,
+      "weights": {
+        "sigma_seg": 0.05,
+        "sigma_depth": 0.01,
+        "sigma_dr_step": 0.03,
+        "sigma_dr_rate": 0.15,
+        "window_s": 10.0,
+        "current_window_s": null,
+        "sigma_current_change": 0.02,
+        "sigma_spline": null,
+        "sigma_vel": null,
+        "sigma_acc": null
+      },
+      "estimates_current": false,
+      "spline": false,
+      "constant_velocity_prior": false,
+      "causal_update_s": 0.2
+    },
+    "stage1_2m": {
+      "imu_spacing_m": 2,
+      "n_imus": 9,
+      "node_arclength_m": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        15
+      ],
+      "frame_dt_s": 0.2,
+      "batch_frames": 50,
+      "weights": {
+        "sigma_seg": 0.05,
+        "sigma_depth": 0.01,
+        "sigma_dr_step": 0.03,
+        "sigma_dr_rate": 0.15,
+        "window_s": 10.0,
+        "current_window_s": null,
+        "sigma_current_change": 0.02,
+        "sigma_spline": null,
+        "sigma_vel": null,
+        "sigma_acc": null
+      },
+      "estimates_current": false,
+      "spline": false,
+      "constant_velocity_prior": false,
+      "causal_update_s": 0.2
+    },
+    "stage2_1m": {
+      "imu_spacing_m": 1,
+      "n_imus": 16,
+      "node_arclength_m": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "frame_dt_s": 0.2,
+      "batch_frames": 300,
+      "weights": {
+        "sigma_seg": 0.05,
+        "sigma_depth": 0.01,
+        "sigma_dr_step": 0.01,
+        "sigma_dr_rate": 0.05,
+        "window_s": 60.0,
+        "current_window_s": 20.0,
+        "sigma_current_change": 0.02,
+        "sigma_spline": 0.02,
+        "sigma_vel": null,
+        "sigma_acc": 0.01
+      },
+      "estimates_current": true,
+      "spline": true,
+      "constant_velocity_prior": true,
+      "causal_update_s": 1.0
+    },
+    "stage2_2m": {
+      "imu_spacing_m": 2,
+      "n_imus": 9,
+      "node_arclength_m": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        15
+      ],
+      "frame_dt_s": 0.2,
+      "batch_frames": 300,
+      "weights": {
+        "sigma_seg": 0.05,
+        "sigma_depth": 0.01,
+        "sigma_dr_step": 0.01,
+        "sigma_dr_rate": 0.05,
+        "window_s": 60.0,
+        "current_window_s": 20.0,
+        "sigma_current_change": 0.02,
+        "sigma_spline": 0.02,
+        "sigma_vel": null,
+        "sigma_acc": 0.01
+      },
+      "estimates_current": true,
+      "spline": true,
+      "constant_velocity_prior": true,
+      "causal_update_s": 1.0
+    }
+  },
+  "solvers": {
+    "batch": {
+      "qp": "scipy.sparse.linalg.spsolve",
+      "socp": "cvxpy",
+      "socp_backend": "CLARABEL"
+    },
+    "causal": {
+      "socp": "admm"
+    },
+    "admm": {
+      "rho": "0.2 * median(diag(A^T A))",
+      "tol_m": 1e-06,
+      "max_iter": 5000
+    }
+  }
+}

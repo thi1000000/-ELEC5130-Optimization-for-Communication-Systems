@@ -1,0 +1,17 @@
+{
+  "node_dir_deg": 0.0,
+  "node_tilt_deg": 0.5,
+  "node_heading_deg": 1.0,
+  "node_heading_bias_deg": 3.0,
+  "node_depth": 0.01,
+  "rov_depth": 0.01,
+  "heading_deg": 2.0,
+  "heading_bias_deg": 5.0,
+  "gyro_bias_dps": 0.05,
+  "gyro_arw": 0.02,
+  "accel_bias": 0.05,
+  "accel_sigma": 0.05,
+  "thrust_gain_err": 0.1,
+  "drag_err": 0.2,
+  "added_mass_err": 0.3
+}

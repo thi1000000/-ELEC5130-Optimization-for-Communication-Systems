@@ -1,0 +1,71 @@
+{
+  "conditions": [
+    {
+      "key": "lawn_u0.0",
+      "mission": "lawnmower",
+      "mean_current_m_s": 0.0,
+      "duration_s": 300.0
+    },
+    {
+      "key": "lawn_u0.1",
+      "mission": "lawnmower",
+      "mean_current_m_s": 0.1,
+      "duration_s": 300.0
+    },
+    {
+      "key": "lawn_u0.2",
+      "mission": "lawnmower",
+      "mean_current_m_s": 0.2,
+      "duration_s": 300.0
+    },
+    {
+      "key": "f8_u0.0",
+      "mission": "figure8",
+      "mean_current_m_s": 0.0,
+      "duration_s": 340.0
+    },
+    {
+      "key": "f8_u0.1",
+      "mission": "figure8",
+      "mean_current_m_s": 0.1,
+      "duration_s": 340.0
+    },
+    {
+      "key": "f8_u0.2",
+      "mission": "figure8",
+      "mean_current_m_s": 0.2,
+      "duration_s": 340.0
+    }
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "area_x0_x1_y0_y1_m": [
+    6.0,
+    11.0,
+    -4.0,
+    4.0
+  ],
+  "ballast_masses_kg": [
+    0.2,
+    1.0
+  ],
+  "simulations": {
+    "free_cable": 30,
+    "with_ballast": 60,
+    "total": 90
+  },
+  "monte_carlo_draws": 10,
+  "monte_carlo_draws_causal": 3,
+  "noise_rng": "numpy.random.default_rng([seed, draw])",
+  "noise": "noise_hw.json",
+  "timing": "timing_hw.json",
+  "rates_hz": {
+    "evaluation": 5.0,
+    "dead_reckoning": 10.0
+  }
+}

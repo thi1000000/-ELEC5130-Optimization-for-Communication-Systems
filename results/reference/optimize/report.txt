@@ -1,0 +1,14 @@
+Optimize, horizontal RMSE [m], mean +- std over seeds [0, 1, 2, 3, 4]
+
+method                                                lawnmower, calm   lawnmower, 0.1 m/s   lawnmower, 0.2 m/s       figure-8, calm    figure-8, 0.1 m/s    figure-8, 0.2 m/s
+Optimize stage 1, IMU every 1 m (16)                 0.453 +- 0.120       0.202 +- 0.014       0.223 +- 0.009       0.419 +- 0.134       0.238 +- 0.033       0.226 +- 0.015  
+Optimize stage 1, IMU every 2 m (9)                  1.337 +- 0.178       0.347 +- 0.026       0.364 +- 0.034       1.185 +- 0.252       0.408 +- 0.059       0.374 +- 0.045  
+Optimize stage 2, IMU every 1 m (16)                 0.357 +- 0.126       0.194 +- 0.019       0.182 +- 0.013       0.321 +- 0.113       0.248 +- 0.048       0.178 +- 0.010  
+Optimize stage 2, IMU every 2 m (9)                  1.212 +- 0.239       0.294 +- 0.024       0.281 +- 0.028       0.922 +- 0.240       0.357 +- 0.047       0.274 +- 0.029  
+
+stage 1 = IMUs (both cable ends) + pressure + DR + inextensible cable (SOCP)
+stage 2 = stage 1 + water current as unknown + spline along the cable + constant-velocity prior
+
+Stage 2 vs stage 1 (change of RMSE):
+  IMU every 1 m: lawnmower, calm: -21 %  lawnmower, 0.1 m/s: -4 %  lawnmower, 0.2 m/s: -18 %  figure-8, calm: -23 %  figure-8, 0.1 m/s: +4 %  figure-8, 0.2 m/s: -21 %
+  IMU every 2 m: lawnmower, calm: -9 %  lawnmower, 0.1 m/s: -15 %  lawnmower, 0.2 m/s: -23 %  figure-8, calm: -22 %  figure-8, 0.1 m/s: -13 %  figure-8, 0.2 m/s: -27 %

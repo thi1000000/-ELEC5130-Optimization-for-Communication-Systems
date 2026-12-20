@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot name="cps5">
+  <mujoco>
+    <compiler meshdir="../meshes" discardvisual="false" fusestatic="false" />
+  </mujoco>
+  <link name="world"/>
+  <joint name="base_joint" type="floating">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="world"/>
+    <child link="base_link"/>
+  </joint>
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-0.00758 -0.000151 0.04492" rpy="0 0 0"/>
+      <mass value="1.952704"/>
+      <inertia ixx="0.006043" ixy="0.000002" ixz="-0.000002" iyy="0.022613" iyz="0" izz="0.02675"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/base_link.stl"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941 0.752941 0.752941 1"/>
+      </material>
+    </visual>
+  </link>
+  <link name="A2212_front_left_link">
+    <inertial>
+      <origin xyz="0 0 -0.040937" rpy="0 0 0"/>
+      <mass value="0.017127"/>
+      <inertia ixx="0.000003" ixy="0" ixz="0" iyy="0.000003" iyz="0" izz="0.000002"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/A2212_front_left_link.stl"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941 0.752941 0.752941 1"/>
+      </material>
+    </visual>
+  </link>
+  <link name="A2212_front_right_link">
+    <inertial>
+      <origin xyz="0 0 -0.040937" rpy="0 0 0"/>
+      <mass value="0.017127"/>
+      <inertia ixx="0.000003" ixy="0" ixz="0" iyy="0.000003" iyz="0" izz="0.000002"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/A2212_front_right_link.stl"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941 0.752941 0.752941 1"/>
+      </material>
+    </visual>
+  </link>
+  <link name="A2212_tail_link">
+    <inertial>
+      <origin xyz="0 0 -0.041233" rpy="0 0 0"/>
+      <mass value="0.017127"/>
+      <inertia ixx="0.000003" ixy="0" ixz="0" iyy="0.000003" iyz="0" izz="0.000002"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/A2212_tail_link.stl"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941 0.752941 0.752941 1"/>
+      </material>
+    </visual>
+  </link>
+  <link name="Sunny_left_link">
+    <inertial>
+      <origin xyz="0.000001 0 0.161227" rpy="0 0 0"/>
+      <mass value="0.012345"/>
+      <inertia ixx="0.000003" ixy="0" ixz="0" iyy="0.000003" iyz="0" izz="0.000001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/Sunny_left_link.stl"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941 0.752941 0.752941 1"/>
+      </material>
+    </visual>
+  </link>
+  <link name="Sunny_right_link">
+    <inertial>
+      <origin xyz="0.000087 -0.000023 0.161302" rpy="0 0 0"/>
+      <mass value="0.012403"/>
+      <inertia ixx="0.000003" ixy="0" ixz="0" iyy="0.000003" iyz="0" izz="0.000001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/Sunny_right_link.stl"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941 0.752941 0.752941 1"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="A2212_front_left_joint" type="continuous">
+    <origin xyz="0.071742 0.068502 0" rpy="3.141592654 0 0.762297467"/>
+    <parent link="base_link"/>
+    <child link="A2212_front_left_link"/>
+    <axis xyz="0 0 1"/>
+    <dynamics damping="0" friction="0"/>
+  </joint>
+  <joint name="A2212_front_right_joint" type="continuous">
+    <origin xyz="0.071742 -0.068498 0" rpy="3.141592654 0 -0.762275533"/>
+    <parent link="base_link"/>
+    <child link="A2212_front_right_link"/>
+    <axis xyz="0 0 1"/>
+    <dynamics damping="0" friction="0"/>
+  </joint>
+  <joint name="A2212_tail_joint" type="continuous">
+    <origin xyz="-0.209258 0.000002 0" rpy="3.141592654 0 3.141585466"/>
+    <parent link="base_link"/>
+    <child link="A2212_tail_link"/>
+    <axis xyz="0 0 1"/>
+    <dynamics damping="0" friction="0"/>
+  </joint>
+  <joint name="Sunny_left_joint" type="continuous">
+    <origin xyz="0 0.074902 0.044334" rpy="-1.570796327 0 1.570796327"/>
+    <parent link="base_link"/>
+    <child link="Sunny_left_link"/>
+    <axis xyz="0 0 1"/>
+    <dynamics damping="0" friction="0"/>
+  </joint>
+  <joint name="Sunny_right_joint" type="continuous">
+    <origin xyz="0 -0.074898 0.044334" rpy="1.570796327 0 -1.570796327"/>
+    <parent link="base_link"/>
+    <child link="Sunny_right_link"/>
+    <axis xyz="0 0 1"/>
+    <dynamics damping="0" friction="0"/>
+  </joint>
+</robot>

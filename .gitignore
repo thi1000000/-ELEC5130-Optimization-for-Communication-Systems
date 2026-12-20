@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+data/
+results/*
+!results/reference/
+*.npz
+*.pkl
+*.mp4
+*.avi
+*.gif
+*.log
+MUJOCO_LOG.TXT

@@ -1,0 +1,2 @@
+method,lawn_u0.0_rmse,lawn_u0.0_std,lawn_u0.0_power_W,lawn_u0.1_rmse,lawn_u0.1_std,lawn_u0.1_power_W,lawn_u0.2_rmse,lawn_u0.2_std,lawn_u0.2_power_W,f8_u0.0_rmse,f8_u0.0_std,f8_u0.0_power_W,f8_u0.1_rmse,f8_u0.1_std,f8_u0.1_power_W,f8_u0.2_rmse,f8_u0.2_std,f8_u0.2_power_W
+Dead reckoning (thrust + AHRS),1.774,1.08,4.63,17.545,1.744,6.3,33.675,1.277,9.88,2.144,0.608,3.89,21.541,2.113,5.35,39.913,3.893,8.57

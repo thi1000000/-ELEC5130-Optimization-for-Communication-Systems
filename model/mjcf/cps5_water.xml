@@ -1,0 +1,98 @@
+<mujoco model="cps5_underwater">
+  <!--
+    Underwater scene for CPS5 ROV:
+    - Stationary vessel / tether anchor p0 = (0, 0, 0), z up, water surface z = 0
+    - MuJoCo cable tether L = 15 m (sim/scene.py sets the node count in memory)
+    - TB_last welded to origin of cps5/base_link
+    - Tether contacts off (no seabed contact / loops assumed)
+  -->
+  <compiler angle="radian" meshdir="../meshes" autolimits="true"/>
+
+  <option gravity="0 0 -9.81" density="1000" viscosity="0.0009"
+          timestep="0.001" integrator="implicitfast"/>
+
+  <size memory="64M"/>
+
+  <extension>
+    <plugin plugin="mujoco.elasticity.cable"/>
+  </extension>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.35 0.4" specular="0.2 0.2 0.2"/>
+    <rgba haze="0.2 0.35 0.45 1"/>
+    <global azimuth="135" elevation="-25"/>
+    <scale forcewidth="0.02" contactwidth="0.02" contactheight="0.02"
+           com="0.03" framelength="0.25" framewidth="0.015"/>
+  </visual>
+
+  <!-- Frame the ROV (~0.3 m), not the whole 15 m pool -->
+  <statistic center="15 0 -0.5" extent="1.5"/>
+
+  <asset>
+    <texture type="skybox" builtin="gradient"
+             rgb1="0.35 0.55 0.75" rgb2="0.05 0.15 0.25"
+             width="512" height="3072"/>
+    <texture name="floor_tex" type="2d" builtin="checker"
+             rgb1="0.55 0.45 0.32" rgb2="0.42 0.34 0.24"
+             width="512" height="512"/>
+    <material name="pool_floor_mat" texture="floor_tex" texrepeat="8 5" reflectance="0.05"/>
+    <material name="vessel_mat" rgba="0.22 0.25 0.30 1"/>
+    <model name="cps5" file="../urdf/cps5.urdf"/>
+  </asset>
+
+  <worldbody>
+    <light name="sun" pos="8 0 8" dir="0 0 -1" diffuse="0.8 0.85 0.9" castshadow="false"/>
+
+    <!-- Stationary vessel at p0 = (0,0,0); tether TB_first is fixed here -->
+    <body name="vessel" pos="0 0 0.15">
+      <geom name="vessel_hull" type="box" size="1.2 0.5 0.15" material="vessel_mat"/>
+      <geom name="vessel_bridge" type="box" size="0.35 0.35 0.2" pos="-0.4 0 0.35"
+            material="vessel_mat"/>
+      <site name="tether_anchor" pos="0 0 -0.15" size="0.03" rgba="1 0.8 0.1 1"/>
+    </body>
+
+    <!-- Pool floor only (no walls — they blocked the ROV view) -->
+    <geom name="pool_floor" type="box" pos="7 0 -15.15" size="12.4 8.4 0.15"
+          material="pool_floor_mat" friction="1 0.1 0.01"/>
+
+    <!-- Light-blue transparent water: surface z=0, depth 15 m -->
+    <geom name="water" type="box" pos="7 0 -7.5" size="12 8 7.5"
+          rgba="0.55 0.82 0.95 0.25"
+          contype="0" conaffinity="0" group="1"/>
+
+    <!--
+      Tether: L=15 m.
+      count=17 (replaced in memory by sim/scene.py) => 16 cable bodies: TB_first ... TB_last.
+      TB_first fixed at vessel anchor; TB_last welded to base_link origin.
+    -->
+    <composite type="cable" curve="s" count="17 1 1" size="15"
+               offset="0 0 0" initial="none" prefix="T">
+      <plugin plugin="mujoco.elasticity.cable">
+        <config key="twist" value="5e5"/>
+        <config key="bend" value="5e4"/>
+        <config key="flat" value="true"/>
+        <config key="vmax" value="0.05"/>
+      </plugin>
+      <joint kind="main" damping="0.5" armature="0.01"/>
+      <!-- density ≈ water: near-neutral; buoyancy applied in sim/hydro.py -->
+      <geom type="capsule" size="0.008" rgba="0.12 0.12 0.14 1"
+            density="1000" contype="0" conaffinity="0" group="1"/>
+    </composite>
+
+    <attach model="cps5" prefix="cps5/"/>
+  </worldbody>
+
+  <!--
+    Attach cable TIP (site TS_last, local +x on TB_last) to base_link origin.
+    Welding TB_last's body origin left the last capsule sticking past the ROV.
+  -->
+  <equality>
+    <weld name="tether_to_rov" body1="TB_last" body2="cps5/base_link"
+          relpose="0.9375 0 0 1 0 0 0" solref="0.01 1" solimp="0.95 0.99 0.001"/>
+  </equality>
+
+  <contact>
+    <exclude body1="TB_last" body2="cps5/base_link"/>
+    <exclude body1="TB_first" body2="vessel"/>
+  </contact>
+</mujoco>

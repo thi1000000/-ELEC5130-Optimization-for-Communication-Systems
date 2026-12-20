@@ -1,0 +1,6 @@
+{
+  "tether_hz": 10.0,
+  "tether_latency": 0.05,
+  "rov_hz": 10.0,
+  "rov_latency": 0.1
+}
