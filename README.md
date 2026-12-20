@@ -103,24 +103,32 @@ To read logs stored elsewhere in steps (b)–(e), set the environment variable `
 
 ### Tables and figures
 
-| Result | Reference file | Step |
-|---|---|---|
-| RMSE and thruster power, all methods and conditions | `compare/table.md` | (a), (b) |
-| Dead reckoning; Drupt (best and paper configuration); stage 1 vs 2 | `dead_reckoning/`, `drupt/`, `optimize/report.txt` | (a), (b) |
-| RMSE and energy for each seed | `per_seed_rmse.csv`, `per_seed_energy.csv` | (a), (b) |
-| Batch vs causal | `extras/causal.md`, `figures/fig_batch_vs_causal.png` | (b) |
-| QP vs SOCP, problem size, solve time | `extras/constraints.md` | (c) |
-| KKT residuals, duality gap, ADMM vs CVXPY | `validation/kkt.md` | (d) |
-| Concept; residuals; segment models | `figures/fig01_concept.png`, `fig02_residuals.png`, `fig_segment_models.png` | (e) |
-| RMSE of all methods | `figures/fig03_rmse.png` | (b), (e) |
-| Ballasted cable vs the two-branch model | `figures/fig04_drupt_cable_shape.png` | (b), (e) |
-| Accuracy vs thruster power | `figures/fig05_accuracy_vs_power.png` | (b), (e) |
-| QP stretch and multipliers λ_j(t) | `figures/fig06_constraints_duals.png` | (c), (e) |
-| ADMM convergence | `figures/fig07_admm_convergence.png` | (a), (e) |
-| Error vs time | `figures/fig_error_vs_time.png` | (b), (e) |
-| Simulation view | `figures/fig_sim_rov_tether.png` | (e) |
+| Report | Result | Reference file | Step |
+|---|---|---|---|
+| Table 1 | Residuals of the optimization problem (definitions, not a result) | `estimation/wls.py`, `configs/estimators.json` | – |
+| Table 2 | RMSE (and thruster power), all methods and conditions | `compare/table.md` | (a), (b) |
+| Table 3 | Batch vs causal | `extras/causal.md` | (a), (b) |
+| Tables 4, 5 | QP vs SOCP; problem size and solve time | `extras/constraints.md` | (a), (c) |
+| Table 6 | KKT residuals, duality gap, ADMM vs CVXPY | `validation/kkt.md` | (a), (d) |
+| Fig. 1 | Concept | `figures/fig01_concept.png` | (e) |
+| Fig. 2 | Simulation view | `figures/fig_sim_rov_tether.png` | (e) |
+| Fig. 3 | Cable segment models | `figures/fig_segment_models.png` | (e) |
+| Fig. 4 | Residuals of the estimator | `figures/fig02_residuals.png` | (e) |
+| Fig. 5 | RMSE of all methods | `figures/fig03_rmse.png` | (a), (b), (e) |
+| Fig. 6 | Error vs time | `figures/fig_error_vs_time.png` | (a), (b), (e) |
+| Fig. 7 | Estimated trajectories, all methods | `figures/fig_xy_grid.png` | (a), (b) |
+| Fig. 8 | Ballasted cable vs the two-branch model | `figures/fig04_drupt_cable_shape.png` | (a), (b), (e) |
+| Fig. 9 | Accuracy vs thruster power | `figures/fig05_accuracy_vs_power.png` | (a), (b), (e) |
+| Fig. 10 | Batch vs causal, all methods | `figures/fig_batch_vs_causal.png` | (a), (b), (e) |
+| Fig. 11 | QP stretch and multipliers λ_j(t) | `figures/fig06_constraints_duals.png` | (a), (c), (e) |
+| Fig. 12 | ADMM convergence | `figures/fig07_admm_convergence.png` | (a), (e) |
+| – | Dead reckoning; Drupt (best and paper configuration); stage 1 vs 2 | `dead_reckoning/`, `drupt/`, `optimize/report.txt` | (a), (b) |
+| – | RMSE and energy for each seed | `per_seed_rmse.csv`, `per_seed_energy.csv` | (a), (b) |
 
-All paths are relative to `results/reference/`. In figure labels, "[8]" is Drupt et al.
+All reference files are relative to `results/reference/`, except those of Table 1, which are relative to the repository root.
+File names do not follow the figure numbers of the report; use the first column to find a figure.
+The scripts write new figures to `results/figures/`, except Fig. 7, which `python -m experiments.study --stage report` writes to `results/compare/fig_xy_grid.png`.
+In figure labels, "[8]" is Drupt et al.
 
 ### Expected results
 
@@ -154,6 +162,6 @@ In calm water the 1.0 kg ballast is about as accurate as stage 2, but the thrust
 1. J. Drupt, C. Viel, C. Dune, V. Hugel, "ROV localization using ballasted umbilical equipped with IMUs," *IEEE Journal of Oceanic Engineering*, vol. 50, no. 2, 2025. doi:10.1109/JOE.2024.3467448
 2. S. Boyd, L. Vandenberghe, *Convex Optimization*, Cambridge University Press, 2004.
 3. S. Diamond, S. Boyd, "CVXPY: A Python-embedded modeling language for convex optimization," *Journal of Machine Learning Research*, 2016.
-4. P. J. Goulart, Y. Chen, "Clarabel: An interior-point solver for conic programs with quadratic objectives," arXiv:2405.12762, 2024.
+4. P. J. Goulart, Y. Chen, "Clarabel: An interior-point solver for conic programs with quadratic objectives," *Mathematical Programming Computation*, 2026. doi:10.1007/s12532-026-00320-7
 5. S. Boyd et al., "Distributed optimization and statistical learning via the alternating direction method of multipliers," *Foundations and Trends in Machine Learning*, 2011.
 6. E. Todorov, T. Erez, Y. Tassa, "MuJoCo: A physics engine for model-based control," IROS, 2012.
