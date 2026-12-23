@@ -44,6 +44,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+import warnings
+
 import numpy as np
 import scipy.sparse as sp
 import scipy.sparse.linalg as spla
@@ -255,10 +257,29 @@ def solve(A: sp.csr_matrix, b: np.ndarray, solver: str = "numpy",
     raise ValueError(solver)
 
 
+def factor_spd(K):
+    """Sparse Cholesky (CHOLMOD) of the SPD matrix K, done once and reused.
+    Returns (solve, backend) with backend "cholmod", or "superlu" (with a warning) if
+    scikit-sparse is not installed."""
+    K = sp.csc_matrix(K)
+    try:
+        from sksparse import cholmod
+    except ImportError:
+        warnings.warn("scikit-sparse (CHOLMOD) not available: ADMM x-update falls back to sparse LU "
+                      "(scipy SuperLU). Install it with `conda install -c conda-forge scikit-sparse`.",
+                      RuntimeWarning, stacklevel=2)
+        return spla.factorized(K), "superlu"
+    if hasattr(cholmod, "CholeskyFactor"):          # scikit-sparse >= 0.5
+        fac = cholmod.CholeskyFactor(K)
+        fac.factorize(K, ldl=False)                 # numeric LL^T Cholesky, fill-reducing ordering
+        return fac.solve, "cholmod"
+    return cholmod.cholesky(K), "cholmod"           # scikit-sparse <= 0.4: Factor is callable
+
+
 def solve_soc_admm(A, b, F, n, L, anchor, rho=None, tol=1e-6, max_iter=5000, x0=None, info=None):
     """min ||A x - b||^2  s.t. ||p_j - p_(j-1)||_2 <= L_j  by ADMM (scaled form), splitting z = G x - c:
 
-        x <- argmin ||A x - b||^2 + rho/2 ||G x - c - z + y||^2      (one sparse factorisation, reused)
+        x <- argmin ||A x - b||^2 + rho/2 ||G x - c - z + y||^2      (one sparse Cholesky, reused)
         z <- projection of G x - c + y onto the balls ||z_i|| <= L_i  (closed form, per segment)
         y <- y + G x - c - z
 
@@ -270,7 +291,7 @@ def solve_soc_admm(A, b, F, n, L, anchor, rho=None, tol=1e-6, max_iter=5000, x0=
     AtA = (A.T @ A).tocsc()
     if rho is None:
         rho = 0.2 * float(np.median(AtA.diagonal()[:m]))   # tuned on study batches (stage 1 and 2)
-    solve_k = spla.factorized((2.0 * AtA + rho * (G.T @ G)).tocsc())
+    solve_k, backend = factor_spd(2.0 * AtA + rho * (G.T @ G))   # Cholesky, once per batch
     Atb2 = 2.0 * (A.T @ b)
     Lr = np.tile(np.asarray(L, float), F)
     x = spla.spsolve(AtA, A.T @ b) if x0 is None else x0
@@ -288,7 +309,7 @@ def solve_soc_admm(A, b, F, n, L, anchor, rho=None, tol=1e-6, max_iter=5000, x0=
         if np.abs(r).max() < tol and np.abs(z - z_old).max() < tol:
             break
     if info is not None:
-        info.update(iters=it, primal=float(np.abs(r).max()), dual=float(np.abs(z - z_old).max()), rho=rho,
+        info.update(iters=it, primal=float(np.abs(r).max()), dual=float(np.abs(z - z_old).max()), rho=rho, backend=backend,
                     lam=rho * np.linalg.norm(y.reshape(-1, 3), axis=1))
     return x
 

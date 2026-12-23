@@ -42,6 +42,8 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
+The ADMM x-update uses CHOLMOD (`scikit-sparse`); pip usually cannot build it on Windows, so use `conda install -c conda-forge scikit-sparse` there (without it the code falls back to sparse LU and says so).
+
 **MuJoCo must be 3.x** (`>=3.2,<4`): version 4.0 removed the `<composite>` element used for the cable.
 The code was run on Windows 11. The `.sh` scripts are provided for Linux and macOS, but were not tested there.
 
@@ -95,6 +97,7 @@ The steps can also be run one by one, in this order. Times are approximate, for 
 | (c) cones and multipliers λ | `python -m experiments.study_extras --stage constraints --jobs 4` | `estimators` | `results/extras/constraints.pkl` | 5 min |
 | (b, c) tables | `python -m experiments.study_extras --stage report` | – | `results/extras/*.md` | < 1 min |
 | (d) KKT, duality gap, ADMM vs CVXPY | `python -m experiments.convergence --cvxpy` | `estimators` | `results/validation/` | < 1 min |
+| (d2) ADMM x-update timing, CHOLMOD vs SuperLU, and causal wall time | `python -m scripts.backend_benchmark --causal` | `estimators` | `results/validation/backend_benchmark.md` | a few minutes |
 | (e) figures | `python -m figures.make_paper_figures` and `python -m figures.render_scene` | – | `results/figures/` | 2 min |
 | compare with reference | `python -m scripts.compare_reference` | – | printed | – |
 
@@ -109,7 +112,7 @@ To read logs stored elsewhere in steps (b)–(e), set the environment variable `
 | Table 2 | RMSE (and thruster power), all methods and conditions | `compare/table.md` | (a), (b) |
 | Table 3 | Batch vs causal | `extras/causal.md` | (a), (b) |
 | Tables 4, 5 | QP vs SOCP; problem size and solve time | `extras/constraints.md` | (a), (c) |
-| Table 6 | KKT residuals, duality gap, ADMM vs CVXPY | `validation/kkt.md` | (a), (d) |
+| Table 6 | KKT residuals, duality gap, ADMM vs CVXPY; the "Time ADMM / CVXPY" row is from the Cholesky vs SuperLU benchmark (median of 5 runs, one thread, conda env listed in the file) | `validation/kkt.md`, `validation/backend_benchmark.md` | (a), (d), (d2) |
 | Fig. 1 | Concept | `figures/fig01_concept.png` | (e) |
 | Fig. 2 | Simulation view | `figures/fig_sim_rov_tether.png` | (e) |
 | Fig. 3 | Cable segment models | `figures/fig_segment_models.png` | (e) |

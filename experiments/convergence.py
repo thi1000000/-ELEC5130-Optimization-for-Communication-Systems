@@ -79,7 +79,9 @@ def admm_history(A, b, F, n, L, anchor, rho=None, tol=1e-6, max_iter=5000):
     AtA = (A.T @ A).tocsc()
     if rho is None:
         rho = 0.2 * float(np.median(AtA.diagonal()[:m]))
-    solve_k = spla.factorized((2.0 * AtA + rho * (G.T @ G)).tocsc())
+    tf = time.perf_counter()
+    solve_k, backend = wls.factor_spd(2.0 * AtA + rho * (G.T @ G))
+    t_fact = time.perf_counter() - tf
     Atb2 = 2.0 * (A.T @ b)
     Lr = np.tile(np.asarray(L, float), F)
     x = spla.spsolve(AtA, A.T @ b)
@@ -105,7 +107,7 @@ def admm_history(A, b, F, n, L, anchor, rho=None, tol=1e-6, max_iter=5000):
         if hist["primal"][-1] < tol and hist["dual"][-1] < tol:
             break
     wall = time.perf_counter() - t0
-    return dict(x=x, y=y, rho=rho, G=G, c=c, Lr=Lr, AtA=AtA, f_qp=f_qp, iters=it, wall=wall,
+    return dict(x=x, y=y, rho=rho, G=G, c=c, Lr=Lr, AtA=AtA, f_qp=f_qp, iters=it, wall=wall, backend=backend, fact_s=t_fact,
                 hist={k: np.asarray(v) for k, v in hist.items()})
 
 
@@ -169,7 +171,7 @@ def main():
         res = admm_history(A, b, F, n, L, anchor, tol=a.tol)
         k = kkt_check(A, b, res)
         row = dict(variant=f"{LABEL[st]}, {spc} m", n_var=A.shape[1], iters=res["iters"],
-                   admm_s=res["wall"], rho=res["rho"], **{kk: v for kk, v in k.items()})
+                   admm_s=res["wall"], rho=res["rho"], backend=res["backend"], fact_s=res["fact_s"], **{kk: v for kk, v in k.items()})
         if a.cvxpy:
             cv = cvxpy_compare(A, b, F, n, L, anchor)
             lam_admm = np.linalg.norm((res["rho"] * res["y"]).reshape(-1, 3), axis=1)
@@ -185,7 +187,7 @@ def main():
         ax[0].semilogy(it, np.maximum(h["dual"], 1e-16), color=col, ls="--", label=f"{LABEL[st]}, {spc} m: dual")
         ax[1].semilogy(it, np.maximum(np.abs(h["obj"] - k["g"]) / abs(k["f"]), 1e-16), color=col,
                        label=f"{LABEL[st]}, {spc} m")
-        print(f"{row['variant']}: {res['iters']} it, {res['wall']:.2f} s, rel. gap {k['rel_gap']:.1e}, "
+        print(f"{row['variant']} [{res['backend']}]: {res['iters']} it, {res['wall']:.2f} s, rel. gap {k['rel_gap']:.1e}, "
               f"viol {k['primal_viol']:.1e} m, compl {k['compl']:.1e}, stat {k['stat']:.1e}, "
               f"active {k['n_active']}/{k['n_cone']}", flush=True)
     ax[0].axhline(a.tol, color="k", lw=0.8, ls=":")
@@ -204,6 +206,8 @@ def main():
         wr.writeheader()
         wr.writerows(rows)
     md = [f"# Solver validation ({a.cond}, seed {a.seed}, hw noise, one full-length batch)", "",
+          f"ADMM x-update factorization backend: **{rows[0]['backend']}** "
+          f"({'sparse Cholesky, CHOLMOD' if rows[0]['backend'] == 'cholmod' else 'sparse LU, SuperLU fallback'}), once per batch.", "",
           "| Variant | variables | cones | active | ADMM iters | ADMM time [s] | f* | relative duality gap | "
           "max violation [m] | Σλ·\\|g\\| / f* | stationarity (rel.) | max λ on inactive |",
           "|---|---|---|---|---|---|---|---|---|---|---|---|"]

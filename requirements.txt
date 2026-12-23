@@ -3,6 +3,7 @@ numpy==2.4.6
 scipy==1.17.1
 cvxpy==1.9.3
 clarabel==0.11.1
+scikit-sparse        # CHOLMOD sparse Cholesky for the ADMM x-update (Windows: install with conda)
 matplotlib==3.11.1
 pillow==12.3.0
 pytest==9.2.0
